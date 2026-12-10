@@ -35,7 +35,10 @@ function calculateFitness({ sex, year, height, weight, lung, sprint, reach, jump
   const bmi = calculateBmi(height, weight);
   const [bmiScore, bmiClass] = scoreBmi(bmi, sex);
   const time = minutes * 60 + seconds;
-  const strengthBonus = Math.max(0, Math.min(10, strength - tables.strength[0][1]));
+  const extraReps = strength - tables.strength[0][1];
+  const strengthBonus = sex === "female"
+    ? scoreAtThreshold(extraReps, fitnessTables.female.strengthBonus)
+    : Math.max(0, Math.min(10, extraReps));
   const secondsFaster = tables.endurance[0][1] - time;
   const enduranceBonus = scoreAtThreshold(secondsFaster, fitnessTables[sex].enduranceBonus);
   const labels = testLabels[sex];
